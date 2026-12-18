@@ -1,0 +1,6 @@
+id=r54gpu
+name=Mali r54p1 for Redmi Note 12T Pro (MT6895)
+version=v1.0
+versionCode=1
+author=pearl-port
+description=r54p1 userspace via KernelSU/hybrid_mount + r54 kbase/mgm/prot_alloc hot-swap + Vulkan HWUI

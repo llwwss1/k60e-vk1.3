@@ -26,6 +26,13 @@ chcon u:object_r:vendor_file:s0 \
 chcon u:object_r:vendor_configs_file:s0 \
       "$V/etc/mali_platform.config" "$V/etc/permissions"/*.xml 2>/dev/null
 
+# ---- 目录标签也要对（KSU overlay 合并后的目录继承模块目录标签；若为 shell_data_file，
+#      vendor 进程无法遍历 /vendor/lib64/mt6895、/vendor/lib64/egl/mt6895 等目录，
+#      表现为 "library xxx not found"、SF 报 couldn't find an OpenGL ES implementation）----
+chcon $HAL "$V/lib64/egl" "$V/lib64/egl/mt6895" "$V/lib64/mt6895" 2>/dev/null
+chcon u:object_r:vendor_configs_file:s0 "$V/etc" "$V/etc/permissions" 2>/dev/null
+chcon u:object_r:vendor_file:s0 "$V/firmware" "$V/lib64" 2>/dev/null
+
 # ---- 内核：原厂 r32 → r54（本机 modprobe 不加载 GPU 链，所以在这里手动换热）----
 EXPECT=ef95cf04a47c79cabb8bac8c51de534d7e2224e8
 for n in mali_kbase_mt6895 mali_mgm mali_prot_alloc; do rmmod "$n" 2>/dev/null; done

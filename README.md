@@ -14,6 +14,11 @@
 另外它的 gpueb 固件带 RSA 签名，950 MHz 那套做法在上面用不了。
 详见 [`qqcandy/README.zh-CN.md`](qqcandy/README.zh-CN.md)。
 
+**另一台机器**：`pearl/` 目录是同一套 r54p1 栈在 **Redmi Note 12T Pro（pearl，MT6895，HyperOS OS3.0.3 / Android 15，内核 5.10.236）** 上的移植。
+和 `k60e/` 一样走 systemless：用户态用 KernelSU 元模块 `hybrid_mount` overlay 到 `/vendor`，内核模块在 `post-fs-data` 里把原厂三个热换成 r54 三个（直接复用 k60e 的 ko / 补充库 / 固件）。
+这台机器的坑是 KSU overlay 的合并目录会继承模块目录的 SELinux 标签（`shell_data_file`），目录也要 chcon，否则 vendor 进程报 `library not found`、SurfaceFlinger 起不来。
+详见 [`pearl/README.zh-CN.md`](pearl/README.zh-CN.md)。
+
 ---
 
 ## 为什么做这件事

@@ -37,6 +37,10 @@ chcon $HAL "$M/firmware/mali_csffw.bin"
 # 其余
 chcon $VF  "$M/firmware/mali_csffw_reload.bin"
 chcon $VC  "$M/etc/mali_platform.config" "$M/etc/permissions"/*.xml
+# 目录标签同样要设（overlay 合并目录会继承模块目录标签，shell_data_file 会让 vendor 进程无法遍历）
+chcon $HAL "$M/lib64/egl" "$M/lib64/egl/mt6895" "$M/lib64/mt6895"
+chcon $VC  "$M/etc" "$M/etc/permissions"
+chcon $VF  "$M/firmware" "$M/lib64"
 
 rm -f "$D/r54gpu/disable"
 for f in "$D"/*/disable; do [ -e "$f" ] && rm -f "$f"; done
